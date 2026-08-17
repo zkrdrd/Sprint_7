@@ -1,13 +1,3 @@
-"""Создание заказа
-
-Проверяет:
-
-    - можно указать один из цветов — BLACK или GREY;
-    - можно указать оба цвета;
-    - можно совсем не указывать цвет;
-    - тело ответа содержит track.
-"""
-
 # pylint: disable="import-error"
 import allure
 
@@ -15,8 +5,8 @@ import allure
 import pytest
 import requests
 
-from helpers.data import OrderAPI, OrderData, StatusCode
-from helpers.helpers import create_courier_return_id
+from helpers.api_methods import create_courier_return_id
+from helpers.data import ErrorMessages, OrderAPI, OrderData, StatusCode
 
 
 @allure.feature("Создание заказа")
@@ -86,7 +76,7 @@ class TestAcceptOrder:
         )
         assert (
             accept_resp.status_code == StatusCode.BAD_REQUEST
-            and "Недостаточно данных для поиска" in accept_resp.text
+            and ErrorMessages.NOT_ENOUGH_DATA_TO_SEARCH in accept_resp.text
         )
 
     @allure.title("Ошибка при неверном courierId")
@@ -101,7 +91,7 @@ class TestAcceptOrder:
         )
         assert (
             accept_resp.status_code == 404
-            and "Курьера с таким id не существует" in accept_resp.text
+            and ErrorMessages.COURIER_WITH_THIS_ID_IS_NOT_EXIST in accept_resp.text
         )
 
     @allure.title("Ошибка при отсутствии id заказа")
@@ -120,7 +110,7 @@ class TestAcceptOrder:
         )
         assert (
             accept_resp.status_code == 404
-            and "Заказа с таким id не существует" in accept_resp.text
+            and ErrorMessages.ORDER_WITH_THIS_ID_IS_NOT_EXIST in accept_resp.text
         )
 
 
@@ -151,7 +141,7 @@ class TestGetOrderByTrack:
         response = requests.get(OrderAPI.TRACK, timeout=30)
         assert (
             response.status_code == StatusCode.BAD_REQUEST
-            and "Недостаточно данных для поиска" in response.text
+            and ErrorMessages.NOT_ENOUGH_DATA_TO_SEARCH in response.text
         )
 
     @allure.title("Ошибка при запросе с несуществующим номером")
@@ -159,5 +149,5 @@ class TestGetOrderByTrack:
         response = requests.get(OrderAPI.TRACK, params={"t": 999999}, timeout=30)
         assert (
             response.status_code == StatusCode.NOT_EXIST
-            and "Заказ не найден" in response.text
+            and ErrorMessages.ORDER_NOT_FOUND in response.text
         )

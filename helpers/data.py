@@ -34,3 +34,10 @@ class OrderData:
         "comment": "Saske, come back to Konoha",
         "color": [],
     }
+
+
+class ErrorMessages:
+    NOT_ENOUGH_DATA_TO_SEARCH = "Недостаточно данных для поиска"
+    COURIER_WITH_THIS_ID_IS_NOT_EXIST = "Курьера с таким id не существует"
+    ORDER_WITH_THIS_ID_IS_NOT_EXIST = "Заказа с таким id не существует"
+    ORDER_NOT_FOUND = "Заказ не найден"
